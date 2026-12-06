@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Token Radar</h1>
+    <p class="sub">Protocols with no token yet, ranked by what a token would be worth if the protocol's record stayed as it is. Snapshot <span id="asof"></span> · <span id="counts"></span></p>
+  </div>
+  <div class="model-note" id="modelnote"></div>
+</header>
+<nav class="tabs" aria-label="Views">
+  <button id="tab-board" class="tab active" type="button">Pre-token board</button>
+  <button id="tab-live" class="tab" type="button">Live tokens</button>
+</nav>
+<section id="board-view">
+  <div class="controls">
+    <label>Search <input id="q" type="search" placeholder="name or slug" autocomplete="off"></label>
+    <label>Category <select id="cat"><option value="">All categories</option></select></label>
+    <label>Min TVL <select id="mintvl">
+      <option value="0">Any</option>
+      <option value="5000000">$5M</option>
+      <option value="50000000" selected>$50M</option>
+      <option value="100000000">$100M</option>
+      <option value="500000000">$500M</option>
+      <option value="1000000000">$1B</option>
+    </select></label>
+    <label class="check"><input id="watchonly" type="checkbox"> Watchlist only</label>
+    <label>Sort <select id="sort">
+      <option value="value">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7-day growth</option>
+      <option value="age">Age</option>
+    </select></label>
+    <span id="shown" class="shown"></span>
+  </div>
+  <table id="board">
+    <thead><tr>
+      <th class="num">Rank</th><th>Protocol</th><th>Category</th><th>Chains</th>
+      <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th><th class="num">Implied value</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <section id="detail" class="detail" hidden></section>
+</section>
+<section id="live-view" hidden>
+  <p class="live-intro">These protocols already have a token that trades, so the board shows the market's own capitalisation, not a model's implied value. They are set aside from the ranking.</p>
+  <table id="livetable">
+    <thead><tr>
+      <th>Protocol</th><th>Category</th><th>Chains</th>
+      <th class="num">TVL</th><th class="num">Market cap</th><th class="num">Mcap / TVL</th><th class="num">7d</th>
+    </tr></thead>
+    <tbody id="liverows"></tbody>
+  </table>
+  <h2 class="subhead">Set aside — not a launch of their own</h2>
+  <p class="live-intro">These protocols record no token, but they are a wrapped, staked or bridged product of a token that already trades, or an exchange's own product — WBTC is Bitcoin on Ethereum, Binance staked ETH is ETH in Binance's staking product. They are not protocols still waiting on a launch, so they are not ranked. Largest <span id="setaside-count"></span> shown.</p>
+  <table id="setasidetable">
+    <thead><tr>
+      <th>Protocol</th><th>Category</th><th>Chains</th>
+      <th class="num">TVL</th><th class="num">7d</th><th>Why set aside</th>
+    </tr></thead>
+    <tbody id="setasiderows"></tbody>
+  </table>
+</section>
+<footer>
+  <h2>How the implied value is built</h2>
+  <p id="modeltext"></p>
+  <p class="warn">An implied value is this radar's own claim, never a prediction that a token will be issued or what it will trade at. Every ranked protocol records no token in the snapshot: farm the protocol itself, never pay anyone to claim a token.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
